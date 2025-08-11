@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { BullModule } from '@nestjs/bullmq';
+import { MailerService } from './mailer/mailer.service';
+import { SendEmailProcessor } from './processors/send-email/send-email.processor';
 
 @Module({
   imports: [BullModule.forRoot({
@@ -19,6 +21,6 @@ import { BullModule } from '@nestjs/bullmq';
     }
   })],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, MailerService, SendEmailProcessor], // Declarando nosso service e processor no AppModule
 })
 export class AppModule {}
